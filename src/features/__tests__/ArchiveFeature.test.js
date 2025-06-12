@@ -572,6 +572,56 @@ describe("Adding metadata to tasks", () => {
             );
         });
     });
+
+    describe("Front matter metadata", () => {
+        test("Appends front matter variables", async () => {
+            await archiveTasksAndCheckActiveFile(
+                ["---", "impact: high", "---", "- [x] foo", "# Archived"],
+                [
+                    "---",
+                    "impact: high",
+                    "---",
+                    "# Archived",
+                    "",
+                    `- [x] foo [impact:: high]`,
+                    "",
+                ],
+                {
+                    settings: {
+                        ...settingsForTestingMetadata,
+                        additionalMetadataBeforeArchiving: {
+                            ...settingsForTestingMetadata.additionalMetadataBeforeArchiving,
+                            metadata: "[impact:: {{frontmatter.impact}}]",
+                        },
+                    },
+                }
+            );
+        });
+
+        test("Missing key resolves to empty string", async () => {
+            await archiveTasksAndCheckActiveFile(
+                ["---", "impact: high", "---", "- [x] foo", "# Archived"],
+                [
+                    "---",
+                    "impact: high",
+                    "---",
+                    "# Archived",
+                    "",
+                    `- [x] foo [impact:: ]`,
+                    "",
+                ],
+                {
+                    settings: {
+                        ...settingsForTestingMetadata,
+                        additionalMetadataBeforeArchiving: {
+                            ...settingsForTestingMetadata.additionalMetadataBeforeArchiving,
+                            metadata: "[impact:: {{frontmatter.missing}}]",
+                        },
+                    },
+                }
+            );
+        });
+    });
 });
 
 describe("Sort orders", () => {

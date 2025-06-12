@@ -45,7 +45,7 @@ export function ArchiverSettingsPage(props: ArchiverSettingsPageProps) {
           const asserted = value as TaskSortOrder;
           setSettings("taskSortOrder", asserted);
         }}
-        name={"Order archived tasks"}
+        name="Order archived tasks"
         options={[TaskSortOrder.NEWEST_LAST, TaskSortOrder.NEWEST_FIRST]}
         value={settings.taskSortOrder}
       />
@@ -101,7 +101,7 @@ export function ArchiverSettingsPage(props: ArchiverSettingsPageProps) {
             onInput={({ currentTarget: { value } }) => {
               setSettings("textReplacement", "regex", value);
             }}
-            name={"Regular expression"}
+            name="Regular expression"
             value={settings.textReplacement.regex}
           />
           <TextSetting
