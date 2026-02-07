@@ -49,11 +49,19 @@ export class BlockParser {
         // TODO: this needs to be 1 only because the root block is 0, but this way this knowledge is implicit
         const [indentation] = splitOnIndentation(line);
         const levelsOfIndentation = 1;
-        if (this.settings.useTab) {
-            return levelsOfIndentation + indentation.length;
+
+        let column = 0;
+        for (const ch of indentation) {
+            if (ch === "\t") {
+                // Advance to the next tab stop
+                column = Math.ceil((column + 1) / this.settings.tabSize) * this.settings.tabSize;
+            } else {
+                column++;
+            }
         }
+
         return (
-            levelsOfIndentation + Math.ceil(indentation.length / this.settings.tabSize)
+            levelsOfIndentation + Math.ceil(column / this.settings.tabSize)
         );
     }
 
